@@ -164,16 +164,16 @@ _%>
 Write every workflow stage except the story content—questions, {{ap::name::editor}}' input, reviews, notes—in {{ap::param::workflowLanguage}}. The story content itself is still written in {{ap::param::language}}.
 
 <!-- @entry id=bottom-prefill region=bottom order=900 when="transport == \"prefill\"" -->
-[Assistant and Human have been REMOVED from the chat until the workflow is complete, the prefixes `Assistant` and `Human` are PROHIBITED. Now start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end -->.]
+[Assistant and Human have been REMOVED from the chat until the workflow is complete, the prefixes `Assistant` and `Human` are PROHIBITED. Now <!-- @if phase.index > 0 -->continue the workflow from where it stopped: deliver only the next stage(s), the stages above are already done<!-- @else -->start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end --><!-- @end -->.]
 
-{{ap::prefix::narrator}}Let me begin the workflow.
+{{ap::prefix::narrator}}Let me <!-- @if phase.index > 0 -->continue<!-- @else -->begin<!-- @end --> the workflow.
 
 <!-- @entry id=bottom-plaintext region=bottom order=900 when="transport == \"plaintext\"" -->
-{{ap::prefix::user}}Next, You will speak just one sentence as Assistant. Output `<!-- Workflow Start -->` IMMEDIATELY after the Assistant prefix to indicate the beginning of the workflow. After that, proceed DIRECTLY from your prefix `{{ap::prefix::narrator}}` to start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end -->.
+{{ap::prefix::user}}Next, You will speak just one sentence as Assistant. Output `<!-- Workflow Start -->` IMMEDIATELY after the Assistant prefix to indicate the beginning of the workflow. After that, proceed DIRECTLY from <!-- @if phase.actor == "editor" -->{{ap::name::editor}}' prefix `{{ap::prefix::editor}}`<!-- @else -->your prefix `{{ap::prefix::narrator}}`<!-- @end --> to <!-- @if phase.index > 0 -->continue the workflow from where it stopped: deliver only the next stage(s), the stages above are already done<!-- @else -->start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end --><!-- @end -->.
 
-{{ap::prefix::narrator}}I will output only `<!-- Workflow Start -->` as Assistant, after which I will immediately resume the workflow starting from my prefix `{{ap::prefix::narrator}}`.
+{{ap::prefix::narrator}}I will output only `<!-- Workflow Start -->` as Assistant, after which I will immediately resume the workflow starting from <!-- @if phase.actor == "editor" -->{{ap::name::editor}}' prefix `{{ap::prefix::editor}}`<!-- @else -->my prefix `{{ap::prefix::narrator}}`<!-- @end -->.
 
 <!-- Workflow Indicator -->
 
 <!-- @entry id=bottom-imperative region=bottom order=900 when="transport in [\"structured\", \"tool-single\", \"tool-multi\"]" -->
-Start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end --> now. Deliver every stage in order.
+<!-- @if phase.index > 0 -->Continue the workflow now: the earlier stages are done (see above); deliver only the stages of this request, in order.<!-- @else -->Start the workflow <!-- @if workflow == "task" && modules.native-reasoning -->(Produce the task results in the specified format.)<!-- @else -->{{ap::workflow::hint}}<!-- @end --> now. Deliver every stage<!-- @if multiModel --> of this request<!-- @end --> in order.<!-- @end -->

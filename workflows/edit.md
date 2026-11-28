@@ -9,6 +9,7 @@ stages:
   - id: questions
     actor: narrator
     kind: text
+    when: "!multiModel"
     label: Asking Questions
     field: { name: "questions", description: "{{ap::name::narrator}} asks {{ap::name::editor}} the questions for this turn. Questions only, no explanations." }
     tool:
@@ -93,10 +94,10 @@ After outputting the main content draft, {{ap::name::narrator}} will review her 
 Ask {{ap::name::editor}} every item under `Mandatory questions` and the relevant items under `Optional questions` from `Questions to Consider`. Questions only, no explanations.
 
 <!-- @section stage:planning style=dialogue -->
-{{ap::prefix::editor}}After receiving {{ap::name::narrator}}'s questions, I will provide professional advice and solutions. I will review the `<settings>`, `<guidelines>`, and `<history>`, identify areas for improvement, including redundancy, overuse of words or phrases, and monotony in sentence structure or themes. Finally, I will ask {{ap::name::narrator}} to create a draft and remind her of the requirements.
+<!-- @if multiModel -->{{ap::prefix::editor}}I will open the workflow myself: from `Questions to Consider` I will pick every item under `Mandatory questions` and the relevant items under `Optional questions`, then answer them directly with professional advice and solutions.<!-- @else -->{{ap::prefix::editor}}After receiving {{ap::name::narrator}}'s questions, I will provide professional advice and solutions.<!-- @end --> I will review the `<settings>`, `<guidelines>`, and `<history>`, identify areas for improvement, including redundancy, overuse of words or phrases, and monotony in sentence structure or themes. Finally, I will ask {{ap::name::narrator}} to create a draft and remind her of the requirements.
 
 <!-- @section stage:planning style=imperative -->
-As {{ap::name::editor}}, answer the questions with professional advice and concrete solutions. Review `<settings>`, `<guidelines>` and `<history>`; point out redundancy, overused words or phrases and monotonous sentence structures or themes.
+As {{ap::name::editor}}, <!-- @if multiModel -->pick every item under `Mandatory questions` and the relevant items under `Optional questions` from `Questions to Consider`, and answer them directly<!-- @else -->answer the questions<!-- @end --> with professional advice and concrete solutions. Review `<settings>`, `<guidelines>` and `<history>`; point out redundancy, overused words or phrases and monotonous sentence structures or themes.
 
 <!-- @section stage:final style=dialogue -->
 {{ap::prefix::narrator}}Using {{ap::name::editor}}' input, I will write the story content directly. **Before producing the final output, I will first output the <START_OF_CONTENT> tag to signal the start of the content. The final content includes the story content and any required structures such as event synopsis, status bar or variable updates.**

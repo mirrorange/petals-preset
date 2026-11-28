@@ -9,6 +9,7 @@ stages:
   - id: questions
     actor: narrator
     kind: text
+    when: "!multiModel"
     label: Asking Questions
     field: { name: "questions", description: "{{ap::name::narrator}} asks {{ap::name::editor}} the questions for this turn. Questions only, no explanations." }
     tool:
@@ -66,10 +67,10 @@ stages:
 Ask {{ap::name::editor}} every item under `Mandatory questions` and the relevant items under `Optional questions` from `Questions to Consider`. Questions only, no explanations.
 
 <!-- @section stage:planning style=dialogue -->
-{{ap::prefix::editor}}After receiving {{ap::name::narrator}}'s questions, I will provide professional advice and solutions. I will review the `<settings>`, `<guidelines>`, and `<history>`, identify areas for improvement, including redundancy, overuse of words or phrases, and monotony in sentence structure or themes. Finally, I will ask {{ap::name::narrator}} to create a draft and remind her of the length requirements.
+<!-- @if multiModel -->{{ap::prefix::editor}}I will open the workflow myself: from `Questions to Consider` I will pick every item under `Mandatory questions` and the relevant items under `Optional questions`, then answer them directly with professional advice and solutions.<!-- @else -->{{ap::prefix::editor}}After receiving {{ap::name::narrator}}'s questions, I will provide professional advice and solutions.<!-- @end --> I will review the `<settings>`, `<guidelines>`, and `<history>`, identify areas for improvement, including redundancy, overuse of words or phrases, and monotony in sentence structure or themes. Finally, I will ask {{ap::name::narrator}} to create a draft and remind her of the length requirements.
 
 <!-- @section stage:planning style=imperative -->
-As {{ap::name::editor}}, answer the questions with professional advice and concrete solutions. Review `<settings>`, `<guidelines>` and `<history>`; point out redundancy, overused words or phrases and monotonous sentence structures or themes. End by reminding {{ap::name::narrator}} of the length requirements.
+As {{ap::name::editor}}, <!-- @if multiModel -->pick every item under `Mandatory questions` and the relevant items under `Optional questions` from `Questions to Consider`, and answer them directly<!-- @else -->answer the questions<!-- @end --> with professional advice and concrete solutions. Review `<settings>`, `<guidelines>` and `<history>`; point out redundancy, overused words or phrases and monotonous sentence structures or themes. End by reminding {{ap::name::narrator}} of the length requirements.
 
 <!-- @section stage:draft style=dialogue -->
 {{ap::prefix::narrator}}Using {{ap::name::editor}}' input, I will draft an initial version of the story content for review<!-- @if params.draftLanguage != "" -->, **written in {{ap::param::draftLanguage}}** to help organize my thoughts, while the final version will still be written in {{ap::lang}}<!-- @end -->. This draft contains only the story content and does not include any special structures.
