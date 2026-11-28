@@ -52,6 +52,9 @@ configurationDefaults:
     sendThoughtSignature: false
     maxSteps: 6
     finalFallback: true
+  # Multi-model (AP 1.13): off by default; the user maps Freesia / Petals to connection bindings.
+  multiModel:
+    enabled: false
   modules:
     always-reply: false
     antifiltering: false
