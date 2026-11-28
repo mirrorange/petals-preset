@@ -2,10 +2,10 @@
 formatVersion: 1
 id: petals
 name: Petals Preset
-version: 7.12.0
+version: 7.13.0
 author: mirrorange
 description: Write stories with Freesia! Freesia writes, Petals gives suggestions — a dual-character driven workflow.
-minAdvancedPreset: 1.12.0
+minAdvancedPreset: 1.13.0
 # Other manifest keys live in manifest/*.yaml; `ap build` merges them into this file.
 
 actors:
@@ -40,7 +40,13 @@ regions:
   - { id: questions, role: system, merge: join }
   - { id: task, role: system }
   - { id: bottom, role: system, anchor: tail }
+  # Stage regions (AP 1.13): appended to the end of the request that runs the stage (multi-model).
+  - { id: before_draft, role: system, beforeStage: draft }
+  - { id: before_feedback, role: system, beforeStage: feedback }
 workflowRegion: task
+
+# Multi-model workflows (AP 1.13): each actor can run on its own connection binding. Off in every configuration.
+multiModel: true
 
 theme:
   light: { primary: "#c026d3", accent: "#9333ea" }

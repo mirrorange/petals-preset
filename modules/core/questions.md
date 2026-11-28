@@ -4,7 +4,7 @@ name: Questions to Consider (core)
 description: The base questions every questions stage asks; modules add their own.
 toggle: always
 region: questions
-when: stages.questions
+when: "stages.questions || (multiModel && stages.planning)"
 vars:
   mandatoryQuestions:
     guidelines: What should be considered during the creation process based on the instructions in `<guidelines>`?
